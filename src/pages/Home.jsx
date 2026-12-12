@@ -5,7 +5,7 @@ import {
 import { ISSUES, TECHNICIANS, VISITS } from "../data.js";
 import { go } from "../router.js";
 import { liveRating, useStore } from "../store.jsx";
-import { ISSUE_ICONS, LogoMark, PriceSlip, TechCard } from "../components/ui.jsx";
+import { ISSUE_ICONS, LogoMark, PriceSlip, TechCard, ThemeToggle } from "../components/ui.jsx";
 import { breakdown, quoteFor, rs } from "../pricing.js";
 
 const POPULAR = ["screen", "battery", "charging", "water"];
@@ -25,7 +25,7 @@ function HeroVisual() {
           <div className="mock-tech">
             <div className="avatar" style={{ width: 36, height: 36, fontSize: 12, borderRadius: 10 }}>UT</div>
             <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontWeight: 600, fontSize: 13, display: "flex", alignItems: "center", gap: 4 }}>Usman Tariq<LuBadgeCheck style={{ width: 14, height: 14, color: "var(--brand)" }} /></div>
+              <div style={{ fontWeight: 600, fontSize: 13, display: "flex", alignItems: "center", gap: 4 }}>Usman Tariq<LuBadgeCheck style={{ width: 14, height: 14, color: "var(--brand-ink)" }} /></div>
               <div style={{ fontSize: 11, color: "var(--text-3)" }}>Tariq Mobile Care · Hafeez Center</div>
             </div>
           </div>
@@ -70,7 +70,7 @@ export default function Home() {
           <div className="hero-copy">
             <div className="mobile-brand">
               <a className="logo" href="#/" aria-label="Shop on Wheels home"><LogoMark /><span className="logo-name">Shop on Wheels</span></a>
-              <span className="demo-tag">Demo</span>
+              <span className="row" style={{ gap: 4 }}><span className="demo-tag">Demo</span><ThemeToggle /></span>
             </div>
             <p className="hero-kicker mono"><LuMapPin aria-hidden="true" />Verified phone repair · Lahore</p>
             <h1 className="hero-title">Phone repair you can <span className="hl">trust</span>, with the price fixed before you book</h1>

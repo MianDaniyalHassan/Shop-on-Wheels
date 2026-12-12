@@ -30,7 +30,7 @@ export default function Verify() {
           ))}
         </ol>
         <div className="section card card-pad row">
-          <LuBadgeCheck aria-hidden="true" style={{ width: 28, height: 28, color: "var(--brand)", flex: "none" }} />
+          <LuBadgeCheck aria-hidden="true" style={{ width: 28, height: 28, color: "var(--brand-ink)", flex: "none" }} />
           <p style={{ fontSize: 14 }}>Look for this badge. It means all three checks were passed.</p>
         </div>
         <a className="btn btn-dark btn-block" href="#/find" style={{ marginTop: 20 }}>Find a verified technician</a>

@@ -56,7 +56,7 @@ export default function Booking({ id }) {
             <h3>{t.name}</h3>
             <div className="meta">{t.shop}</div>
           </div>
-          <button className="icon-btn" aria-label={`Contact ${t.name}`} onClick={() => setContact(true)} style={{ background: "var(--brand-50)", color: "var(--brand)" }}>
+          <button className="icon-btn" aria-label={`Contact ${t.name}`} onClick={() => setContact(true)} style={{ background: "var(--brand-50)", color: "var(--brand-ink)" }}>
             <LuMessageCircle />
           </button>
         </section>

@@ -1,11 +1,22 @@
 import { useEffect, useState } from "react";
 import {
   LuBadgeCheck, LuCalendarCheck, LuChevronLeft, LuCircleCheck, LuClock, LuHouse, LuSearch, LuStar, LuUser,
-  LuSmartphone, LuBatteryMedium, LuPlugZap, LuDroplets, LuCamera, LuVolume2, LuCpu, LuSquareStack,
+  LuSmartphone, LuBatteryMedium, LuSun, LuMoon, LuPlugZap, LuDroplets, LuCamera, LuVolume2, LuCpu, LuSquareStack,
 } from "react-icons/lu";
 import { back as goBack } from "../router.js";
 import { useStore } from "../store.jsx";
 import { rs } from "../pricing.js";
+import { useTheme } from "../theme.jsx";
+
+export function ThemeToggle({ className = "" }) {
+  const { theme, toggle } = useTheme();
+  const next = theme === "dark" ? "light" : "dark";
+  return (
+    <button type="button" className={"icon-btn theme-btn " + className} onClick={toggle} aria-label={`Switch to ${next} mode`} title={`Switch to ${next} mode`}>
+      {theme === "dark" ? <LuSun aria-hidden="true" /> : <LuMoon aria-hidden="true" />}
+    </button>
+  );
+}
 
 export const ISSUE_ICONS = {
   screen: LuSmartphone, battery: LuBatteryMedium, charging: LuPlugZap, water: LuDroplets,
@@ -60,6 +71,7 @@ export function TopNav({ path }) {
           ))}
         </nav>
         <span className="demo-tag" title="Sample data for a class demo">Demo</span>
+        <ThemeToggle />
         <a className="btn btn-primary btn-sm" href="#/find">Book a repair</a>
       </div>
     </header>

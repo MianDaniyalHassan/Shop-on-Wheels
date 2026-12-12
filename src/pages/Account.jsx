@@ -3,6 +3,7 @@ import { LuBadgeCheck, LuChevronRight, LuCircleHelp, LuRotateCcw, LuShieldCheck,
 import { MODELS, STATUSES, getIssue, getModel, getTech } from "../data.js";
 import { useStore } from "../store.jsx";
 import { Sheet } from "../components/ui.jsx";
+import { useTheme } from "../theme.jsx";
 
 const FAQ = [
   ["How do you check technicians?", "We check their CNIC in person, visit the shop, and watch a test repair before they can take bookings."],
@@ -20,13 +21,14 @@ export default function Account() {
   const p = state.profile;
   const completed = state.bookings.filter((b) => !b.cancelled && b.status === STATUSES.length - 1);
   const app = state.application;
+  const { choice, setChoice } = useTheme();
 
   return (
     <main className="page narrow" style={{ paddingTop: "calc(var(--safe-t) + 16px)" }}>
       <h1>Account</h1>
 
       <section className="section card card-pad row">
-        <div className="avatar lg" aria-hidden="true" style={{ background: "var(--brand-50)", color: "var(--brand)" }}>
+        <div className="avatar lg" aria-hidden="true" style={{ background: "var(--brand-50)", color: "var(--brand-ink)" }}>
           {(p.name || "G").slice(0, 1).toUpperCase()}
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
@@ -66,6 +68,16 @@ export default function Account() {
             <LuChevronRight className="chev" aria-hidden="true" />
           </a>
         </div>
+      </section>
+
+      <section className="section" aria-labelledby="look-h">
+        <div className="section-head"><h2 id="look-h">Appearance</h2></div>
+        <div className="seg seg-3" role="group" aria-label="Theme">
+          {[[null, "Device"], ["light", "Light"], ["dark", "Dark"]].map(([v, l]) => (
+            <button key={l} aria-pressed={choice === v} onClick={() => setChoice(v)}>{l}</button>
+          ))}
+        </div>
+        <p className="muted" style={{ fontSize: 13, marginTop: 8 }}>Device follows your phone or browser setting</p>
       </section>
 
       <section className="section" aria-labelledby="more-h">
